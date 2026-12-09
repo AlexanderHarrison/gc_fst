@@ -1038,7 +1038,7 @@ pub fn operate_on_iso(iso_path: &Path, ops: &[IsoOp]) -> Result<(), OperateISOEr
             _ => continue,
         };
     }
-    used.sort_unstable_by_key(|r| r.start);
+    used.sort_unstable_by(|a, b| a.start.cmp(&b.start).then(a.end.cmp(&b.end)));
     let mut free_space = used.windows(2)
         .filter_map(|r| {
             let a = r[0].clone();
